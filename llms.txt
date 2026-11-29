@@ -8,3 +8,4 @@ Renderer-agnostic input-driven sprite animator with Pixi adapter, atlas parser, 
 - Examples: examples/README.md
 - Changelog: CHANGELOG.md
 - Full generated context: llms-full.txt
+- Rules for AI agents maintaining this repo (repo only, not in the npm package): https://github.com/islumina/aispritejs/blob/main/AGENTS.md
