@@ -2,7 +2,7 @@
 
 All notable changes to aispritejs are summarized here.
 
-## [Unreleased]
+## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.
 - Fixed: `parseAtlas()` / `loadAtlas()` now iterate `transitions` and `when` arrays by index instead of `.forEach()`, so sparse array holes throw `InvalidAtlasError` at parse time rather than reaching the compiler as `InvalidGraphError`.
