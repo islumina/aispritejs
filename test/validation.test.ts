@@ -146,6 +146,16 @@ describe("graph validation", () => {
     });
   });
 
+  it("rejects NaN in numeric input defaults and numeric transition conditions", () => {
+    expectInvalid({ ...base(), inputs: { n: { type: "number", default: Number.NaN } } });
+    for (const op of ["GreaterThan", "LessThan", "Equals", "NotEquals"] as const) {
+      expectInvalid({
+        ...base(),
+        transitions: [{ from: "idle", to: "idle", when: [{ input: "n", op, value: Number.NaN }] }],
+      });
+    }
+  });
+
   it("rejects Equals / NotEquals on a trigger input", () => {
     expectInvalid({
       ...base(),

@@ -125,11 +125,11 @@ export function compileGraph(graph: SpriteGraph): CompiledGraph {
     const d = (def as { default?: unknown }).default;
     if (
       d !== undefined &&
-      ((type === "number" && typeof d !== "number") ||
+      ((type === "number" && (typeof d !== "number" || Number.isNaN(d))) ||
         (type === "boolean" && typeof d !== "boolean"))
     ) {
       throw new InvalidGraphError(
-        `input "${name}" default must be a ${type} (declared type "${type}"), got ${typeof d}`,
+        `input "${name}" default must be a ${type} (declared type "${type}"), got ${Number.isNaN(d) ? "NaN" : typeof d}`,
       );
     }
   }
@@ -299,7 +299,7 @@ function compileCondition(
           `transition #${order}: op ${op} requires a number input, but "${input}" is ${kind}`,
         );
       }
-      if (typeof value !== "number") {
+      if (typeof value !== "number" || Number.isNaN(value)) {
         throw new InvalidGraphError(
           `transition #${order}: op ${op} on "${input}" needs a numeric value`,
         );
@@ -318,7 +318,7 @@ function compileCondition(
         );
       }
       if (kind === "number") {
-        if (typeof value !== "number") {
+        if (typeof value !== "number" || Number.isNaN(value)) {
           throw new InvalidGraphError(
             `transition #${order}: op ${op} on number input "${input}" needs a numeric value`,
           );

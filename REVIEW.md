@@ -43,6 +43,7 @@ Current review state after the 2026-09-29 ai*js 0.6.0 pass.
 - A looping state wraps `elapsed` into `[0, total)` on every step, so one huge finite `dt` (1e18 ms) can no longer freeze the clip by absorbing every later step.
 - The core compiler (shared by the Pixi adapter) rejects a non-string animation frame key with `InvalidGraphError`, matching the schema and `parseAtlas()`; `["a"]` no longer stringifies into frame `"a"`.
 - `parseAtlas()` iterates animation frame lists with `for..of` so sparse array holes throw `InvalidAtlasError` at parse time.
+- `compileGraph` rejects `NaN` in numeric input defaults and numeric transition conditions with `InvalidGraphError`, matching `setInput()`.
 
 ## Verification Baseline
 
