@@ -103,6 +103,29 @@ describe("onStateChange", () => {
     toWalk(a);
     expect(fn).toHaveBeenCalledTimes(1);
   });
+
+  it("does not leak the listener when signal.addEventListener throws TypeError", () => {
+    const a = createSpriteAnimator({
+      animations: { a: ["a0"], b: ["b0"] },
+      inputs: { go: { type: "boolean", default: false } },
+      states: {
+        a: { animation: "a", loop: false, onEnd: "b" },
+        b: { animation: "b", loop: true },
+      },
+      transitions: [{ from: "b", to: "a", when: [{ input: "go", op: "Equals", value: true }] }],
+      initial: "a",
+    });
+    const onChange = vi.fn();
+    const onDone = vi.fn();
+    expect(() => a.onStateChange(onChange, { signal: {} as AbortSignal })).toThrow(TypeError);
+    expect(() => a.onComplete(onDone, { signal: {} as AbortSignal })).toThrow(TypeError);
+    expect(() => a.onComplete(onDone, { signal: false as unknown as AbortSignal })).toThrow(
+      TypeError,
+    );
+    a.update(100); // completes "a" and transitions to "b"
+    expect(onDone).not.toHaveBeenCalled();
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });
 
 describe("onComplete", () => {

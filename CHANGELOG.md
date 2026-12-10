@@ -6,6 +6,7 @@ All notable changes to aispritejs are summarized here.
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.
 - Fixed: `parseAtlas()` / `loadAtlas()` now iterate `transitions` and `when` arrays by index instead of `.forEach()`, so sparse array holes throw `InvalidAtlasError` at parse time rather than reaching the compiler as `InvalidGraphError`.
+- Fixed: `onStateChange()` and `onComplete()` attach the `AbortSignal` listener before registering the subscription (and check `signal !== undefined`), so a malformed or throwing `options.signal` throws `TypeError` without leaking a phantom listener.
 
 ## [0.7.0] - 2026-12-10
 

@@ -49,13 +49,11 @@ export function createSignal<P>(): Signal<P> {
       if (once) cleanup();
       handler(payload);
     };
-    listeners.set(wrapped, cleanup);
-
-    if (sig) {
-      const onAbort = () => cleanup();
-      sig.addEventListener("abort", onAbort, { once: true });
-      detachAbort = () => sig.removeEventListener("abort", onAbort);
+    if (sig !== undefined) {
+      sig.addEventListener("abort", cleanup, { once: true });
+      detachAbort = () => sig.removeEventListener("abort", cleanup);
     }
+    listeners.set(wrapped, cleanup);
 
     return cleanup;
   }
