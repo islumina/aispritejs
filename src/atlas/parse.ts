@@ -79,7 +79,16 @@ function assertAnimations(value: unknown): Record<string, readonly string[]> {
     throw new InvalidAtlasError("`animations` must be an object of frame-key lists");
   }
   for (const [name, list] of Object.entries(value)) {
-    if (!Array.isArray(list) || list.some((k) => typeof k !== "string")) {
+    let valid = Array.isArray(list);
+    if (valid) {
+      for (const k of list as unknown[]) {
+        if (typeof k !== "string") {
+          valid = false;
+          break;
+        }
+      }
+    }
+    if (!valid) {
       throw new InvalidAtlasError(`animation "${name}" must be an array of frame-key strings`);
     }
   }

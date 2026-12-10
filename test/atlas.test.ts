@@ -143,6 +143,14 @@ describe("parseAtlas — structural validation", () => {
     );
   });
 
+  it("rejects sparse array holes in animation frame lists", () => {
+    const sparse = new Array(2);
+    sparse[0] = "i0";
+    expect(() => parseAtlas({ animations: { idle: sparse } }, reimuControl)).toThrow(
+      InvalidAtlasError,
+    );
+  });
+
   it("rejects a non-object frames block", () => {
     expect(() => parseAtlas({ animations: { idle: ["i0"] }, frames: 5 }, reimuControl)).toThrow(
       InvalidAtlasError,
