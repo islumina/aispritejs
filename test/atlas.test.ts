@@ -393,9 +393,19 @@ describe("parseAtlas — explicit control is structurally validated", () => {
       "control.transitions[0] must be an object, got null",
     ],
     [
+      "a sparse hole in transitions",
+      { ...ok(), transitions: Object.assign(new Array(2), { 1: { from: "idle", to: "idle" } }) },
+      "control.transitions[0] must be an object, got undefined",
+    ],
+    [
       "a null when item",
       withTransition2When([null]),
       "control.transitions[2].when[0] must be an object, got null",
+    ],
+    [
+      "a sparse hole in when",
+      withTransition2When(Object.assign(new Array(2), { 1: { input: "go", op: "Trigger" } })),
+      "control.transitions[2].when[0] must be an object, got undefined",
     ],
     [
       "an array when item",
@@ -436,5 +446,25 @@ describe("parseAtlas — explicit control is structurally validated", () => {
   it("treats a null control as absent and reads the atlas's own block", () => {
     const graph = parseAtlas(augmentedAtlas(), null as unknown as SpriteControl);
     expect(graph.initial).toBe("idle");
+  });
+
+  it("rejects sparse array holes in embedded transitions and when with InvalidAtlasError", () => {
+    const badTransitions = {
+      ...augmentedAtlas(),
+      transitions: Object.assign(new Array(2), { 1: { from: "idle", to: "idle" } }),
+    };
+    expect(() => loadAtlas(badTransitions)).toThrow(InvalidAtlasError);
+
+    const badWhen = {
+      ...augmentedAtlas(),
+      transitions: [
+        {
+          from: "idle",
+          to: "idle",
+          when: Object.assign(new Array(1), {}),
+        },
+      ],
+    };
+    expect(() => loadAtlas(badWhen)).toThrow(InvalidAtlasError);
   });
 });

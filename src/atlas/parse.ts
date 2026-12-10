@@ -110,17 +110,18 @@ function assertControlShape(src: Record<string, unknown>, p: string): void {
   }
   for (const [key, val] of Object.entries(src.inputs)) assertEntry(val, `${p}input entry "${key}"`);
   for (const [key, val] of Object.entries(src.states)) assertEntry(val, `${p}state entry "${key}"`);
-  src.transitions.forEach((entry: unknown, i) => {
+  for (let i = 0; i < src.transitions.length; i++) {
+    const entry: unknown = src.transitions[i];
     assertEntry(entry, `${p}transitions[${i}]`);
     // A null/non-object `when` item would otherwise reach the compiler as a
     // malformed condition (sibling of F-5).
     const when = (entry as { when?: unknown }).when;
     if (Array.isArray(when)) {
-      when.forEach((cond: unknown, j) => {
-        assertEntry(cond, `${p}transitions[${i}].when[${j}]`);
-      });
+      for (let j = 0; j < when.length; j++) {
+        assertEntry(when[j], `${p}transitions[${i}].when[${j}]`);
+      }
     }
-  });
+  }
 }
 
 /**

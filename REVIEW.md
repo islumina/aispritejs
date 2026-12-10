@@ -45,6 +45,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - 0.7.0: `parseAtlas()` iterates animation frame lists with `for..of` so sparse array holes throw `InvalidAtlasError` at parse time.
 - 0.7.0: `compileGraph` rejects `NaN` in numeric input defaults and numeric transition conditions with `InvalidGraphError`, matching `setInput()`.
 - `compileGraph` iterates `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` instead of being skipped.
+- `parseAtlas()` iterates `transitions` and `when` arrays by index instead of `.forEach()`, so sparse array holes throw `InvalidAtlasError` at parse time.
 
 ## Verification Baseline
 
