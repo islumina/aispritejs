@@ -20,6 +20,7 @@ export default defineConfig({
   // false across the subpath boundary. scripts/check-dist-subpaths.mjs asserts
   // this same-realm identity; mirrors aiecsjs/aifsmjs/aibridgejs tsup configs.
   splitting: true,
+  minify: true,
   target: "es2022",
   outDir: "dist",
   // pixi.js is an optional peer; the adapter imports it type-only, so nothing
