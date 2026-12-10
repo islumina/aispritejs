@@ -206,7 +206,8 @@ export function compileGraph(graph: SpriteGraph): CompiledGraph {
 
   // --- compile transitions ------------------------------------------------
   const compiled: CompiledTransition[] = [];
-  graph.transitions.forEach((t, order) => {
+  for (let order = 0; order < graph.transitions.length; order++) {
+    const t = graph.transitions[order]!;
     if (!isObject(t as unknown)) {
       throw new InvalidGraphError(`transition #${order} must be an object`);
     }
@@ -253,7 +254,7 @@ export function compileGraph(graph: SpriteGraph): CompiledGraph {
       conditions,
       triggers,
     });
-  });
+  }
 
   // --- group candidates per state (own + Any-State), sorted ---------------
   const candidatesByState = new Map<string, readonly CompiledTransition[]>();

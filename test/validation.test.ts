@@ -553,6 +553,14 @@ describe("graph shape (argument validation)", () => {
       /animation "idle" must be an array of frame keys/,
     ],
     ["a null input entry", { ...base(), inputs: { n: null } }, /input "n" has unknown type/],
+    [
+      "sparse array holes in transitions",
+      {
+        ...base(),
+        transitions: Object.assign(new Array(2), { 1: { from: "idle", to: "idle" } }),
+      },
+      /transition #0 must be an object/,
+    ],
   ])("rejects %s with InvalidGraphError", (_label, graph, message) => {
     let thrown: unknown;
     try {

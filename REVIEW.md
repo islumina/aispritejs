@@ -1,6 +1,6 @@
 # aispritejs Review
 
-Current review state after the 2026-09-29 ai*js 0.6.0 pass.
+Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 
 ## Current Known Issues / Backlog
 
@@ -39,11 +39,12 @@ Current review state after the 2026-09-29 ai*js 0.6.0 pass.
 - 0.6.0 family rules: `createSpriteAnimator`/`createPixiSpriteAnimator` report a malformed graph shape with `InvalidGraphError` instead of a bare `TypeError`; `package.json` `exports` nest `types` under `import`/`require` with `.d.cts` types, checked by the recursive `verify-exports` and `test/exports.test.ts`.
 - 0.6.0 docs: corrected the Spritesheet-detection workaround for a frame named `textures` (the old `spritesheet.textures` advice hit the same misdetection).
 - 0.6.0 size: the dead onEnd guard clauses and `CompiledState.animation` field, the duplicated input-default and duration/speed gates, and comments esbuild kept inside object literals were removed; `reset()` reuses `enter()`.
-- A graph without `initial` whose state names include an integer-like key now throws `InvalidGraphError` instead of silently starting in that key (JS enumerates array-index keys first, so declaration order is lost).
-- A looping state wraps `elapsed` into `[0, total)` on every step, so one huge finite `dt` (1e18 ms) can no longer freeze the clip by absorbing every later step.
-- The core compiler (shared by the Pixi adapter) rejects a non-string animation frame key with `InvalidGraphError`, matching the schema and `parseAtlas()`; `["a"]` no longer stringifies into frame `"a"`.
-- `parseAtlas()` iterates animation frame lists with `for..of` so sparse array holes throw `InvalidAtlasError` at parse time.
-- `compileGraph` rejects `NaN` in numeric input defaults and numeric transition conditions with `InvalidGraphError`, matching `setInput()`.
+- 0.7.0: A graph without `initial` whose state names include an integer-like key now throws `InvalidGraphError` instead of silently starting in that key (JS enumerates array-index keys first, so declaration order is lost).
+- 0.7.0: A looping state wraps `elapsed` into `[0, total)` on every step, so one huge finite `dt` (1e18 ms) can no longer freeze the clip by absorbing every later step.
+- 0.7.0: The core compiler (shared by the Pixi adapter) rejects a non-string animation frame key with `InvalidGraphError`, matching the schema and `parseAtlas()`; `["a"]` no longer stringifies into frame `"a"`.
+- 0.7.0: `parseAtlas()` iterates animation frame lists with `for..of` so sparse array holes throw `InvalidAtlasError` at parse time.
+- 0.7.0: `compileGraph` rejects `NaN` in numeric input defaults and numeric transition conditions with `InvalidGraphError`, matching `setInput()`.
+- `compileGraph` iterates `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` instead of being skipped.
 
 ## Verification Baseline
 
