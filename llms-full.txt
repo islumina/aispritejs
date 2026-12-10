@@ -15,7 +15,7 @@ The short index lives at `llms.txt` (see https://llmstxt.org/).
 
 Input-driven, renderer-agnostic 2D sprite animation runtime. A JSON graph maps Number/Boolean/Trigger inputs to visual states and frames; adapters bind the chosen frame to a renderer.
 
-> **Status: 0.6.0 - stable family-aligned surface.** Core, PixiJS adapter, atlas parser, and JSON Schema subpath are shipped.
+> **Status: 0.7.0 - stable family-aligned surface.** Core, PixiJS adapter, atlas parser, and JSON Schema subpath are shipped.
 
 ## Install
 
@@ -121,7 +121,7 @@ MIT
 
 All notable changes to aispritejs are summarized here.
 
-## [Unreleased]
+## [0.7.0] - 2026-12-10
 
 ### Breaking
 
