@@ -92,10 +92,10 @@ view.dispose(); // dispose core animator；不 destroy Pixi sprite
 
 - 短索引：[`llms.txt`](llms.txt)
 - 完整生成內容：[`llms-full.txt`](llms-full.txt)
-- 穩定度契約：[`STABILITY.md`](STABILITY.md)
-- 目前 review backlog：[`REVIEW.md`](REVIEW.md)
-- 範例索引：[`examples/README.md`](examples/README.md)
-- 版本紀錄：[`CHANGELOG.md`](CHANGELOG.md)
+- 穩定度契約：[`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
+- 目前 review backlog：[`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
+- 範例索引：[`examples/README.md`](https://github.com/islumina/aispritejs/blob/main/examples/README.md)
+- 版本紀錄：[`CHANGELOG.md`](https://github.com/islumina/aispritejs/blob/main/CHANGELOG.md)
 
 ## License
 

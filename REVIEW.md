@@ -51,6 +51,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - Listener delivery checks the signal before calling the handler and detaches subscriptions whose abort event was interrupted.
 - Disposal also cleans up a subscription whose options getter or abort hook registration disposed the animator.
 - Pixi sync checks that the binding is still current after reading the texture and before applying its anchor.
+- The shipped documentation indexes link to repository files that the npm package omits.
 
 ## Verification Baseline
 

@@ -91,10 +91,10 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 
 - Short index: [`llms.txt`](llms.txt)
 - Full generated context: [`llms-full.txt`](llms-full.txt)
-- Stability contract: [`STABILITY.md`](STABILITY.md)
-- Current review backlog: [`REVIEW.md`](REVIEW.md)
-- Examples index: [`examples/README.md`](examples/README.md)
-- Release history: [`CHANGELOG.md`](CHANGELOG.md)
+- Stability contract: [`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
+- Current review backlog: [`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
+- Examples index: [`examples/README.md`](https://github.com/islumina/aispritejs/blob/main/examples/README.md)
+- Release history: [`CHANGELOG.md`](https://github.com/islumina/aispritejs/blob/main/CHANGELOG.md)
 
 ## License
 

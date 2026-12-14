@@ -12,6 +12,8 @@ All notable changes to aispritejs are summarized here.
 
 - The Pixi adapter preserves a nested frame change or disposal when a texture map getter or sprite texture setter re-enters the animator.
 
+- Published documentation now links to the repository for the stability contract, review backlog, release history and examples.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.

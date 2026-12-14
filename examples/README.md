@@ -10,7 +10,7 @@ frame key as inputs drive the visual state machine.
 pnpm example:platformer
 ```
 
-[`01-platformer-inputs/index.ts`](01-platformer-inputs/index.ts) wires a
+[`01-platformer-inputs/index.ts`](https://github.com/islumina/aispritejs/blob/main/examples/01-platformer-inputs/index.ts) wires a
 classic `idle` / `walk` / `jump` graph and exercises every core idea:
 
 - a **Number** input (`speed`) drives `idle ⇄ walk`;
@@ -32,7 +32,7 @@ The same `graph` object would drive a PixiJS sprite unchanged via the
 pnpm example:explosion
 ```
 
-[`02-explosion-pixi/index.ts`](02-explosion-pixi/index.ts) is the most-common
+[`02-explosion-pixi/index.ts`](https://github.com/islumina/aispritejs/blob/main/examples/02-explosion-pixi/index.ts) is the most-common
 entry: a **6-frame explosion sprite sheet** (net-splash / hit FX) bound through
 the real `aispritejs/pixi` adapter:
 
