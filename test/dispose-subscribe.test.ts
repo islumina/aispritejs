@@ -1,7 +1,7 @@
 import { getEventListeners } from "node:events";
 import { expect, it, vi } from "vitest";
 import { createSpriteAnimator } from "../src/index.js";
-import { platformer } from "../test/fixtures/graphs.js";
+import { platformer } from "./fixtures/graphs.js";
 
 it("leaves no abort hook when reading subscription options disposes the animator", () => {
   const animator = createSpriteAnimator(platformer());

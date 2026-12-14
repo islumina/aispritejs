@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { createSpriteAnimator } from "../src/index.js";
-import { platformer } from "../test/fixtures/graphs.js";
+import { platformer } from "./fixtures/graphs.js";
 
 it("skips an aborted subscription during a transition driven by an earlier abort handler", () => {
   const animator = createSpriteAnimator(platformer());
