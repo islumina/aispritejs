@@ -14,6 +14,8 @@ All notable changes to aispritejs are summarized here.
 
 - Published documentation now links to the repository for the stability contract, review backlog, release history and examples.
 
+- Clarified when a queued reset emits a state change after a clip completes.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.
