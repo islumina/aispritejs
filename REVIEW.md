@@ -49,6 +49,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - `onStateChange()` and `onComplete()` attach the `AbortSignal` listener before registering the subscription, so a malformed `options.signal` throws `TypeError` without leaking a listener.
 - Loop timing reduces a finite step to the remainder of a cycle before adding it to the existing playback position.
 - Listener delivery checks the signal before calling the handler and detaches subscriptions whose abort event was interrupted.
+- Disposal also cleans up a subscription whose options getter or abort hook registration disposed the animator.
 
 ## Verification Baseline
 
