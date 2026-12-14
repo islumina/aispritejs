@@ -1,8 +1,8 @@
 # Examples
 
-Runnable, renderer-free demonstrations of the `aispritejs` core. Each runs in
-plain Node via `tsx` — no canvas, no PixiJS — and logs the active state and
-frame key as inputs drive the visual state machine.
+Both examples run headlessly in Node via `tsx` and log the active state and frame
+key. The platformer uses the core alone. The explosion binds a PixiJS v8 `Sprite`
+to the animator and logs each texture change.
 
 ## 01 — platformer inputs
 

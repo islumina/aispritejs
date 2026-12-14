@@ -135,6 +135,8 @@ All notable changes to aispritejs are summarized here.
 
 - Clarified when a queued reset emits a state change after a clip completes.
 
+- Corrected the examples index to identify the PixiJS dependency of the headless explosion example.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.
@@ -281,9 +283,9 @@ MIT
 
 # Examples
 
-Runnable, renderer-free demonstrations of the `aispritejs` core. Each runs in
-plain Node via `tsx` — no canvas, no PixiJS — and logs the active state and
-frame key as inputs drive the visual state machine.
+Both examples run headlessly in Node via `tsx` and log the active state and frame
+key. The platformer uses the core alone. The explosion binds a PixiJS v8 `Sprite`
+to the animator and logs each texture change.
 
 ## 01 — platformer inputs
 

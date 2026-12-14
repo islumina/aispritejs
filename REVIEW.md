@@ -53,6 +53,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - Pixi sync checks that the binding is still current after reading the texture and before applying its anchor.
 - The shipped documentation indexes link to repository files that the npm package omits.
 - Both READMEs and the onEnd JSDoc describe notifications only when state names change, including when the target is already the initial state.
+- The examples index distinguishes the core platformer from the headless PixiJS explosion.
 
 ## Verification Baseline
 

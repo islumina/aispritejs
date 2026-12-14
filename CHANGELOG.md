@@ -16,6 +16,8 @@ All notable changes to aispritejs are summarized here.
 
 - Clarified when a queued reset emits a state change after a clip completes.
 
+- Corrected the examples index to identify the PixiJS dependency of the headless explosion example.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.
