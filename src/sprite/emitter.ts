@@ -46,6 +46,12 @@ export function createSignal<P>(): Signal<P> {
     // Always wrap, so every registration has its own identity in `listeners`
     // even when the same handler is subscribed more than once.
     const wrapped = (payload: P): void => {
+      // An earlier abort event handler can drive the animator before our
+      // cleanup runs, or stop propagation of the abort event altogether.
+      if (sig?.aborted) {
+        cleanup();
+        return;
+      }
       if (once) cleanup();
       handler(payload);
     };
