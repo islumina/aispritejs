@@ -2,6 +2,10 @@
 
 All notable changes to aispritejs are summarized here.
 
+## [Unreleased]
+
+- Fixed loop playback losing its current frame offset when a finite update spans many complete cycles.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.

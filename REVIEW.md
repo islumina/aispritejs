@@ -47,6 +47,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - `compileGraph` iterates `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` instead of being skipped.
 - `parseAtlas()` iterates `transitions` and `when` arrays by index instead of `.forEach()`, so sparse array holes throw `InvalidAtlasError` at parse time.
 - `onStateChange()` and `onComplete()` attach the `AbortSignal` listener before registering the subscription, so a malformed `options.signal` throws `TypeError` without leaking a listener.
+- Loop timing reduces a finite step to the remainder of a cycle before adding it to the existing playback position.
 
 ## Verification Baseline
 
