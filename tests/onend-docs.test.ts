@@ -24,7 +24,9 @@ it.each(["README.md", "README_ZHTW.md"])(
 
     const example = readFileSync(doc, "utf8")
       .split("\n")
-      .find((line) => line.includes("reset()") && line.includes("onEnd") && line.includes("onComplete"));
+      .find(
+        (line) => line.includes("reset()") && line.includes("onEnd") && line.includes("onComplete"),
+      );
     expect(example).toBeDefined();
     expect(example?.match(/onStateChange\([^)]*\)/g)).toHaveLength(changed.mock.calls.length);
   },
