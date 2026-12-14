@@ -50,6 +50,7 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 - Loop timing reduces a finite step to the remainder of a cycle before adding it to the existing playback position.
 - Listener delivery checks the signal before calling the handler and detaches subscriptions whose abort event was interrupted.
 - Disposal also cleans up a subscription whose options getter or abort hook registration disposed the animator.
+- Pixi sync checks that the binding is still current after reading the texture and before applying its anchor.
 
 ## Verification Baseline
 
