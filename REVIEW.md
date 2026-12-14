@@ -1,6 +1,6 @@
 # aispritejs Review
 
-Current review state after the 2026-12-10 ai*js 0.7.0 pass.
+Current review state after the 2026-12-14 review of 0.7.1.
 
 ## Current Known Issues / Backlog
 
@@ -11,6 +11,12 @@ Current review state after the 2026-12-10 ai*js 0.7.0 pass.
 | P3 | Argument validation outside the graph/atlas (`src/sprite/emitter.ts`, `src/pixi/animator.ts`) | Deferred | `onStateChange`/`onComplete` accept a non-function handler (it throws a bare `TypeError` at the next notification, rethrown from `update()`), a `signal` that is not an `AbortSignal` throws a bare `TypeError` at subscribe, and `createPixiSpriteAnimator` with a missing `sprite` throws a bare `TypeError` after the texture check. Deferred: no existing error class fits (`InvalidGraphError` describes the graph, `MissingTextureError` the textures), and adding an argument error class is a 1.0 API-surface decision for the maintainer; STABILITY.md documents the boundary. |
 | — | Frame key named `textures` | Documented | Spritesheet detection is structural (`pixi.js` is type-only), so a plain texture map with an object under `textures` is read as a Spritesheet. Workaround in README Sharp Edges and the `textures` JSDoc: pass the Spritesheet or `{ textures: map }`. |
 | — | Size headroom | Note | 3,450 / 4,502 B (`index`), 3,964 / 5,237 B (`pixi`), 4,292 / 5,587 B (`atlas`) after enabling `minify: true` in `tsup.config.ts` (resolving the 0 B headroom; budgets unchanged). |
+| P3 | Non-array transition conditions | Deferred | `parseAtlas` accepts a scalar `when`, then `loadAtlas` throws `InvalidGraphError`; rejecting it in the parser would change both entry points' error behaviour. |
+| P3 | Empty unused animations | Deferred | The schema requires a frame in every animation, but the compiler accepts an empty list until a state references it; enforcing the constraint would reject existing graphs. |
+| P3 | Frame containers and state options | Deferred | The core accepts an empty array for `frames`, treats a non-boolean `loop` as false and defaults a null `speed` or `defaultFrameDuration`; stricter checks would reject currently accepted graphs. |
+| P3 | Malformed diagnostic values | Deferred | A JSON value such as `priority: { "toString": null }` throws `TypeError` during message formatting; reporting `InvalidGraphError` instead would change the observable error class. |
+| P3 | Retrying a failed Pixi binding | Deferred | A throwing texture getter can leave the sprite on its previous frame; retrying that getter on a same-frame update would invoke user code and could throw again. |
+| P3 | Abort propagation stopped on an idle animator | Deferred | When another abort listener stops immediate propagation, cleanup runs on the next notification, unsubscribe or disposal; relying on a dependent native signal for immediate cleanup needs a compatibility decision. |
 
 ## Fixed Summary
 
