@@ -15,7 +15,7 @@ import type { ListenerOptions, Unsubscribe } from "./types.js";
 export interface Signal<P> {
   on(handler: (payload: P) => void, options?: ListenerOptions): Unsubscribe;
   emit(payload: P): void;
-  /** Drop every listener (used by `dispose`). */
+  /** Close this signal and drop every listener (used by `dispose`). */
   clear(): void;
 }
 
@@ -23,12 +23,13 @@ export function createSignal<P>(): Signal<P> {
   // Each listener maps to its cleanup function so clear() can detach abort
   // hooks as well as emptying the registry (fixes SPR-R-01).
   const listeners = new Map<(payload: P) => void, Unsubscribe>();
+  let closed = false;
 
   function on(handler: (payload: P) => void, options?: ListenerOptions): Unsubscribe {
     const once = options?.once;
     const sig = options?.signal;
     // An already-aborted signal means the listener is dead on arrival.
-    if (sig?.aborted) return () => {};
+    if (sig?.aborted || closed) return () => {};
 
     let detachAbort: (() => void) | undefined;
     // One teardown shared by the unsubscribe return, the once-wrapper, and the
@@ -46,6 +47,12 @@ export function createSignal<P>(): Signal<P> {
     // Always wrap, so every registration has its own identity in `listeners`
     // even when the same handler is subscribed more than once.
     const wrapped = (payload: P): void => {
+      // An earlier abort event handler can drive the animator before our
+      // cleanup runs, or stop propagation of the abort event altogether.
+      if (sig?.aborted) {
+        cleanup();
+        return;
+      }
       if (once) cleanup();
       handler(payload);
     };
@@ -54,6 +61,9 @@ export function createSignal<P>(): Signal<P> {
       detachAbort = () => sig.removeEventListener("abort", cleanup);
     }
     listeners.set(wrapped, cleanup);
+    // Attaching the abort hook can itself dispose the animator. Finish the
+    // interrupted disposal, including its normal best-effort hook removal.
+    if (closed) clear();
 
     return cleanup;
   }
@@ -79,6 +89,7 @@ export function createSignal<P>(): Signal<P> {
   }
 
   function clear(): void {
+    closed = true;
     // Run each cleanup so abort hooks are detached from caller AbortSignals
     // (SPR-R-01). Snapshot the values first because cleanup() mutates the map.
     // A throwing cleanup (e.g. a misbehaving AbortSignal.removeEventListener)

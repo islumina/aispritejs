@@ -173,8 +173,11 @@ export function createPixiSpriteAnimator(
     if (key === boundKey) return;
     boundKey = key;
     const tex = map[key]!; // verified present above
+    // A texture getter or sprite setter can re-enter the animator. Only the
+    // still-current binding owns the next write to the sprite.
+    if (core.disposed || key !== boundKey) return;
     sprite.texture = tex;
-    if (applyAnchor && tex.defaultAnchor) {
+    if (applyAnchor && !core.disposed && key === boundKey && tex.defaultAnchor) {
       sprite.anchor.set(tex.defaultAnchor.x, tex.defaultAnchor.y);
     }
   }

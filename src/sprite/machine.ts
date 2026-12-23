@@ -116,7 +116,10 @@ export function createSpriteAnimator(graph: SpriteGraph): SpriteAnimator {
     // A looping state keeps `elapsed` wrapped into [0, total), which the frame
     // lookup below relies on: an unwrapped clock pushed past 2^53 by one huge
     // finite dt would absorb every later step and freeze the clip.
-    const next = elapsed + (Number.isFinite(deltaMs) && deltaMs > 0 ? deltaMs : 0) * current.speed;
+    // Reduce whole cycles before adding so even a huge step preserves the
+    // frame and sub-frame offset already reached within the current loop.
+    const step = (Number.isFinite(deltaMs) && deltaMs > 0 ? deltaMs : 0) * current.speed;
+    const next = elapsed + (current.loop ? step % current.total : step);
     if (Number.isFinite(next)) elapsed = current.loop ? next % current.total : next;
 
     // Evaluate input-driven transitions first; an explicit transition wins over

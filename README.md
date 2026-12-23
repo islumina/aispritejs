@@ -79,7 +79,7 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 ## Sharp Edges
 
 - Non-looping states with `onEnd` transition during the same `update()` tick that completes the clip.
-- `reset()`/`update()` called from inside `onStateChange`/`onComplete` run after the current update finishes (including its `onEnd` auto-transition); a `reset()` from `onComplete` therefore yields `onStateChange(onEndTarget, from)` then `onStateChange(initial, onEndTarget)`, ending in the initial state; `dispose()` from a listener stops the update immediately.
+- A `reset()` or `update()` called from `onStateChange` or `onComplete` runs after the current call and its `onEnd` transition. Only a change of state emits `onStateChange`. For example, when `jump` finishes with `onEnd: "idle"` and `initial: "idle"`, a `reset()` from `onComplete` restarts `idle` after the single notification `onStateChange("idle", "jump")`. Calling `dispose()` from a listener stops the update immediately.
 - `AnimatedSprite` is accepted by the Pixi adapter because it extends `Sprite`, but playback is stopped on bind so it cannot fight the adapter.
 - Every frame key in every declared animation must exist in the texture map/spritesheet — including an animation no state references — or the adapter throws `MissingTextureError` at construction. A `null` / `undefined` entry counts as missing.
 - A texture map with an object under the key `textures` is read as a `Spritesheet`; if a frame is literally named `textures`, pass the `Spritesheet` (or `{ textures: map }`) instead of the bare map.
@@ -91,10 +91,10 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 
 - Short index: [`llms.txt`](llms.txt)
 - Full generated context: [`llms-full.txt`](llms-full.txt)
-- Stability contract: [`STABILITY.md`](STABILITY.md)
-- Current review backlog: [`REVIEW.md`](REVIEW.md)
-- Examples index: [`examples/README.md`](examples/README.md)
-- Release history: [`CHANGELOG.md`](CHANGELOG.md)
+- Stability contract: [`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
+- Current review backlog: [`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
+- Examples index: [`examples/README.md`](https://github.com/islumina/aispritejs/blob/main/examples/README.md)
+- Release history: [`CHANGELOG.md`](https://github.com/islumina/aispritejs/blob/main/CHANGELOG.md)
 
 ## License
 

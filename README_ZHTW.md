@@ -79,7 +79,7 @@ view.dispose(); // dispose core animator；不 destroy Pixi sprite
 ## 注意事項
 
 - 非 loop state 若有 `onEnd`，會在 clip 完成的同一個 `update()` tick 轉場。
-- 在 `onStateChange`/`onComplete` 內呼叫的 `reset()`/`update()` 會排入佇列，等目前這次 update（包含其 `onEnd` 自動轉場）結束後才執行；因此在 `onComplete` 呼叫 `reset()` 會先觸發 `onStateChange(onEndTarget, from)`，再觸發 `onStateChange(initial, onEndTarget)`，最後停在 initial state；在 listener 內呼叫 `dispose()` 則會立刻停止這次 update。
+- 在 `onStateChange` 或 `onComplete` 內呼叫的 `reset()` 或 `update()`，會等目前的呼叫與 `onEnd` 轉場完成後才執行。只有狀態改變才會觸發 `onStateChange`。例如 `jump` 播完時，若 `onEnd: "idle"` 且 `initial: "idle"`，只會收到一次 `onStateChange("idle", "jump")`，接著才會執行 `onComplete` 裡排入的 `reset()`，讓 `idle` 從頭播放。在 listener 內呼叫 `dispose()` 會立刻停止這次 update。
 - Pixi adapter 接受 `AnimatedSprite`，因為它 extends `Sprite`；bind 時會 stop playback，避免跟 adapter 搶 texture。
 - 每個 animation（即使沒有任何 state 參照到它）裡的每個 frame key 都必須存在於 texture map/spritesheet，否則 adapter 會在 construction 時丟 `MissingTextureError`。值為 `null` / `undefined` 的 entry 也視為缺少。
 - texture map 若在 `textures` key 下放了物件，會被當成 `Spritesheet` 讀取；若真的有 frame 叫 `textures`，請傳入 `Spritesheet`（或 `{ textures: map }`），不要直接傳 map。
@@ -92,10 +92,10 @@ view.dispose(); // dispose core animator；不 destroy Pixi sprite
 
 - 短索引：[`llms.txt`](llms.txt)
 - 完整生成內容：[`llms-full.txt`](llms-full.txt)
-- 穩定度契約：[`STABILITY.md`](STABILITY.md)
-- 目前 review backlog：[`REVIEW.md`](REVIEW.md)
-- 範例索引：[`examples/README.md`](examples/README.md)
-- 版本紀錄：[`CHANGELOG.md`](CHANGELOG.md)
+- 穩定度契約：[`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
+- 目前 review backlog：[`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
+- 範例索引：[`examples/README.md`](https://github.com/islumina/aispritejs/blob/main/examples/README.md)
+- 版本紀錄：[`CHANGELOG.md`](https://github.com/islumina/aispritejs/blob/main/CHANGELOG.md)
 
 ## License
 

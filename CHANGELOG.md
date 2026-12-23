@@ -2,6 +2,22 @@
 
 All notable changes to aispritejs are summarized here.
 
+## [Unreleased]
+
+- Fixed loop playback losing its current frame offset when a finite update spans many complete cycles.
+
+- An aborted subscription is skipped even when an earlier abort handler drives the animator or stops event propagation.
+
+- Disposing an animator while a subscription is being registered now detaches its abort hook.
+
+- The Pixi adapter preserves a nested frame change or disposal when a texture map getter or sprite texture setter re-enters the animator.
+
+- Published documentation now links to the repository for the stability contract, review backlog, release history and examples.
+
+- Clarified when a queued reset emits a state change after a clip completes.
+
+- Corrected the examples index to identify the PixiJS dependency of the headless explosion example.
+
 ## [0.7.1] - 2026-12-10
 
 - Fixed: `createSpriteAnimator()` / `createPixiSpriteAnimator()` now iterate `graph.transitions` by index instead of `.forEach()`, so sparse array holes throw `InvalidGraphError` (`transition #<n> must be an object`) instead of being silently skipped.

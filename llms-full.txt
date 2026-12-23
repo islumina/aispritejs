@@ -92,7 +92,7 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 ## Sharp Edges
 
 - Non-looping states with `onEnd` transition during the same `update()` tick that completes the clip.
-- `reset()`/`update()` called from inside `onStateChange`/`onComplete` run after the current update finishes (including its `onEnd` auto-transition); a `reset()` from `onComplete` therefore yields `onStateChange(onEndTarget, from)` then `onStateChange(initial, onEndTarget)`, ending in the initial state; `dispose()` from a listener stops the update immediately.
+- A `reset()` or `update()` called from `onStateChange` or `onComplete` runs after the current call and its `onEnd` transition. Only a change of state emits `onStateChange`. For example, when `jump` finishes with `onEnd: "idle"` and `initial: "idle"`, a `reset()` from `onComplete` restarts `idle` after the single notification `onStateChange("idle", "jump")`. Calling `dispose()` from a listener stops the update immediately.
 - `AnimatedSprite` is accepted by the Pixi adapter because it extends `Sprite`, but playback is stopped on bind so it cannot fight the adapter.
 - Every frame key in every declared animation must exist in the texture map/spritesheet — including an animation no state references — or the adapter throws `MissingTextureError` at construction. A `null` / `undefined` entry counts as missing.
 - A texture map with an object under the key `textures` is read as a `Spritesheet`; if a frame is literally named `textures`, pass the `Spritesheet` (or `{ textures: map }`) instead of the bare map.
@@ -104,10 +104,10 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 
 - Short index: [`llms.txt`](llms.txt)
 - Full generated context: [`llms-full.txt`](llms-full.txt)
-- Stability contract: [`STABILITY.md`](STABILITY.md)
-- Current review backlog: [`REVIEW.md`](REVIEW.md)
-- Examples index: [`examples/README.md`](examples/README.md)
-- Release history: [`CHANGELOG.md`](CHANGELOG.md)
+- Stability contract: [`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
+- Current review backlog: [`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
+- Examples index: [`examples/README.md`](https://github.com/islumina/aispritejs/blob/main/examples/README.md)
+- Release history: [`CHANGELOG.md`](https://github.com/islumina/aispritejs/blob/main/CHANGELOG.md)
 
 ## License
 
@@ -120,6 +120,22 @@ MIT
 # Changelog
 
 All notable changes to aispritejs are summarized here.
+
+## [Unreleased]
+
+- Fixed loop playback losing its current frame offset when a finite update spans many complete cycles.
+
+- An aborted subscription is skipped even when an earlier abort handler drives the animator or stops event propagation.
+
+- Disposing an animator while a subscription is being registered now detaches its abort hook.
+
+- The Pixi adapter preserves a nested frame change or disposal when a texture map getter or sprite texture setter re-enters the animator.
+
+- Published documentation now links to the repository for the stability contract, review backlog, release history and examples.
+
+- Clarified when a queued reset emits a state change after a clip completes.
+
+- Corrected the examples index to identify the PixiJS dependency of the headless explosion example.
 
 ## [0.7.1] - 2026-12-10
 
@@ -267,9 +283,9 @@ MIT
 
 # Examples
 
-Runnable, renderer-free demonstrations of the `aispritejs` core. Each runs in
-plain Node via `tsx` — no canvas, no PixiJS — and logs the active state and
-frame key as inputs drive the visual state machine.
+Both examples run headlessly in Node via `tsx` and log the active state and frame
+key. The platformer uses the core alone. The explosion binds a PixiJS v8 `Sprite`
+to the animator and logs each texture change.
 
 ## 01 — platformer inputs
 
@@ -277,7 +293,7 @@ frame key as inputs drive the visual state machine.
 pnpm example:platformer
 ```
 
-[`01-platformer-inputs/index.ts`](examples/01-platformer-inputs/index.ts) wires a
+[`01-platformer-inputs/index.ts`](https://github.com/islumina/aispritejs/blob/main/examples/01-platformer-inputs/index.ts) wires a
 classic `idle` / `walk` / `jump` graph and exercises every core idea:
 
 - a **Number** input (`speed`) drives `idle ⇄ walk`;
@@ -299,7 +315,7 @@ The same `graph` object would drive a PixiJS sprite unchanged via the
 pnpm example:explosion
 ```
 
-[`02-explosion-pixi/index.ts`](examples/02-explosion-pixi/index.ts) is the most-common
+[`02-explosion-pixi/index.ts`](https://github.com/islumina/aispritejs/blob/main/examples/02-explosion-pixi/index.ts) is the most-common
 entry: a **6-frame explosion sprite sheet** (net-splash / hit FX) bound through
 the real `aispritejs/pixi` adapter:
 
