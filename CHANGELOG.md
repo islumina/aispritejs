@@ -2,7 +2,7 @@
 
 All notable changes to aispritejs are summarized here.
 
-## [Unreleased]
+## [0.7.2] - 2026-12-23
 
 - Fixed loop playback losing its current frame offset when a finite update spans many complete cycles.
 
