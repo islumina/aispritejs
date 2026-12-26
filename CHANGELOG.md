@@ -2,6 +2,10 @@
 
 All notable changes to aispritejs are summarized here.
 
+## [Unreleased]
+
+- Docs: `llms.txt` is now a short guide with imports, an example and the rules that signatures do not show. `llms-full.txt` no longer repeats the changelog and the contributor rules.
+
 ## [0.7.2] - 2026-12-23
 
 - Fixed loop playback losing its current frame offset when a finite update spans many complete cycles.

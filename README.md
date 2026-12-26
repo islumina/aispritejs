@@ -89,7 +89,7 @@ view.dispose(); // disposes core animator; does not destroy the Pixi sprite
 
 ## AI Context
 
-- Short index: [`llms.txt`](llms.txt)
+- Short guide for AI agents: [`llms.txt`](llms.txt)
 - Full generated context: [`llms-full.txt`](llms-full.txt)
 - Stability contract: [`STABILITY.md`](https://github.com/islumina/aispritejs/blob/main/STABILITY.md)
 - Current review backlog: [`REVIEW.md`](https://github.com/islumina/aispritejs/blob/main/REVIEW.md)
