@@ -1,7 +1,7 @@
 # aispritejs
 Choose 2D sprite frames from game inputs. Supply the clock and render frames yourself or via Pixi.
 
-Install with `npm install aispritejs@latest`. Without `@latest`, npm on Node 20 or older silently installs the older 0.6.0.
+Install with `npm install aispritejs`.
 
 ## Imports
 - aispritejs exports createSpriteAnimator, core errors and types SpriteGraph and SpriteAnimator.
