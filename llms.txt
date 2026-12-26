@@ -48,7 +48,7 @@ hero.dispose();
 - Pass elapsed milliseconds to update (`ticker.deltaMS` in PixiJS, not `deltaTime`). Zero, negative, non-finite or overflowing steps advance no time but still test transitions.
 - Unknown inputs throw UnknownInputError. Wrong kinds and NaN throw InputTypeError. Repeated fires set one flag. Only reset or a transition that uses it clears it.
 - All when conditions must hold. An empty or omitted list matches. Rank local and from: "*" rules together by highest integer priority (default 0), then declaration order.
-- Self-transitions are skipped unless a trigger restarts the clip. Only a name change calls onStateChange listeners with (to, from).
+- A clip that is already playing does not start again when its state is chosen again. To replay it from the first frame (hit twice, attack twice), put a trigger input on that transition and call fireTrigger. Only a name change calls onStateChange listeners with (to, from).
 - Each tick takes at most one transition. Explicit transitions pre-empt completion. Entry starts at frame zero with no time carried over.
 - Clips play once by default. onComplete fires once at the end before onEnd runs in the same update. Without onEnd the last frame holds. Loops never complete and forbid onEnd.
 - Nested update and reset calls wait in order until the current call finishes, including onEnd. Input writes take effect immediately. A listener error drops queued calls.
