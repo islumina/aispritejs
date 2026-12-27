@@ -2,7 +2,9 @@
 
 All notable changes to aispritejs are summarized here.
 
-## [Unreleased]
+## [1.0.0] - 2026-12-27
+
+The first stable release. The code is the same as in 0.7.3.
 
 ### Documentation
 
