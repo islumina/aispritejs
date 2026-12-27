@@ -15,7 +15,7 @@ The short guide lives at `llms.txt` (see https://llmstxt.org/).
 
 Input-driven, renderer-agnostic 2D sprite animation runtime. A JSON graph maps Number/Boolean/Trigger inputs to visual states and frames; adapters bind the chosen frame to a renderer.
 
-> **Status: 0.7.3 - stable family-aligned surface.** Core, PixiJS adapter, atlas parser, and JSON Schema subpath are shipped.
+> **Status: 1.0.0 - stable surface.** Core, PixiJS adapter, atlas parser, and JSON Schema subpath are shipped.
 
 ## Install
 
@@ -118,6 +118,10 @@ MIT
 <!-- ===== STABILITY.md ===== -->
 
 # Stability
+
+## What 1.0 covers
+
+From 1.0.0, every surface marked Stable below, and the behaviour this file documents for it, follows semantic versioning: removing or changing it incompatibly needs a new major version. Nothing in this package is experimental. The known behaviours marked "Kept as the 1.0 behaviour" in the repository's `REVIEW.md` are included. Where one of them differs from a general rule below, `REVIEW.md` describes the exception.
 
 ## Stable Surface
 

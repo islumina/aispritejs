@@ -2,6 +2,14 @@
 
 All notable changes to aispritejs are summarized here.
 
+## [1.0.0] - 2026-12-27
+
+The first stable release. The code is the same as in 0.7.3.
+
+### Documentation
+
+- STABILITY.md states what 1.0 covers.
+
 ## [0.7.3] - 2026-12-26
 
 - Docs: Clarified PixiJS texture arguments, graph and atlas validation, trigger consumption, initial state selection and playback timing.
