@@ -2,6 +2,12 @@
 
 All notable changes to aispritejs are summarized here.
 
+## [Unreleased]
+
+### Documentation
+
+- STABILITY.md states what 1.0 covers.
+
 ## [0.7.3] - 2026-12-26
 
 - Docs: Clarified PixiJS texture arguments, graph and atlas validation, trigger consumption, initial state selection and playback timing.
